@@ -32,6 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initKitchenPill();
   initMobileNav();
   initActiveLink();
+  initMapConsent();
 });
 
 /* ----------------------------------------------------------
@@ -187,6 +188,30 @@ function initMobileNav() {
 
   window.matchMedia('(min-width: 1101px)')
     .addEventListener('change', e => { if (e.matches) close(); });
+}
+
+/* ----------------------------------------------------------
+   MAP CONSENT (besuch.html)
+   Loads OpenStreetMap iframe on user click — DSGVO-friendly
+   ---------------------------------------------------------- */
+function initMapConsent() {
+  const btn     = document.getElementById('load-map-btn');
+  const wrapper = document.getElementById('map-wrapper');
+  if (!btn || !wrapper) return;
+
+  btn.addEventListener('click', () => {
+    const iframe = document.createElement('iframe');
+    // OSM embed: centred on Marienburger Str. 5, Berlin
+    iframe.src = 'https://www.openstreetmap.org/export/embed.html?bbox=13.428%2C52.528%2C13.445%2C52.536&layer=mapnik&marker=52.5317%2C13.4354';
+    iframe.title    = 'Town Mouse Coffee — Marienburger Str. 5, Berlin';
+    iframe.loading  = 'lazy';
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.setAttribute('referrerpolicy', 'no-referrer');
+
+    wrapper.innerHTML = '';
+    wrapper.appendChild(iframe);
+    wrapper.classList.add('is-loaded');
+  });
 }
 
 /* ----------------------------------------------------------

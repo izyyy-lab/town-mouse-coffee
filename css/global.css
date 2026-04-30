@@ -113,6 +113,40 @@ h1, h2, h3, h4, h5, h6 {
 /* ============================================================
    UTILITIES
    ============================================================ */
+
+/* Outline button for use on dark backgrounds (shared across pages) */
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0.625rem var(--sp-5);
+  border: 1.5px solid rgba(244, 236, 224, 0.3);
+  color: var(--bone);
+  font-family: var(--sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    border-color     var(--fast) var(--ease),
+    background-color var(--fast) var(--ease);
+}
+.btn-outline-light:hover {
+  border-color: var(--bone);
+  background-color: rgba(244, 236, 224, 0.06);
+}
+
+.section-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mouse-grey);
+  margin-bottom: var(--sp-4);
+}
+
 .container {
   width: 100%;
   max-width: var(--max-w);
