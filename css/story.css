@@ -1,0 +1,492 @@
+/* ============================================================
+   STORY.CSS — Town Mouse Coffee
+   Geschichte (About/Story) page — editorial long-form layout
+   ============================================================ */
+
+/* ============================================================
+   PAGE HERO — dark, reversed-out, book-opening feel
+   ============================================================ */
+.story-hero {
+  background-color: var(--espresso);
+  color: var(--bone);
+  padding: var(--sp-16) 0 var(--sp-12);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Faint Äsop attribution watermark */
+.story-hero::before {
+  content: 'Äsop';
+  position: absolute;
+  right: -0.05em;
+  bottom: -0.15em;
+  font-family: var(--serif);
+  font-size: clamp(8rem, 22vw, 18rem);
+  font-weight: 700;
+  color: rgba(244, 236, 224, 0.04);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.story-hero-inner {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: var(--sp-10);
+  align-items: end;
+}
+
+.story-hero-text {}
+
+.story-hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-6);
+}
+.story-hero-eyebrow span {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+.story-hero-eyebrow-line {
+  width: 2rem;
+  height: 1px;
+  background: var(--sage);
+  flex-shrink: 0;
+}
+
+.story-h1 {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  color: var(--bone);
+  margin-bottom: var(--sp-6);
+}
+
+.story-hero-lead {
+  font-size: var(--text-base);
+  color: rgba(244, 236, 224, 0.7);
+  line-height: 1.7;
+  max-width: 48ch;
+}
+
+.story-hero-aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--sp-6);
+  padding-bottom: var(--sp-2);
+}
+
+.story-hero-quote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: rgba(244, 236, 224, 0.75);
+  border-left: 2px solid var(--terracotta);
+  padding-left: var(--sp-5);
+  max-width: 30ch;
+}
+
+.story-hero-source {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  color: var(--mouse-grey);
+  padding-left: calc(var(--sp-5) + 2px);
+}
+
+
+/* ============================================================
+   CHAPTER — editorial section unit
+   ============================================================ */
+.chapter {
+  padding-block: var(--sp-16);
+  border-bottom: var(--border-solid);
+}
+.chapter:last-of-type { border-bottom: none; }
+
+/* Chapter header: number + title */
+.chapter-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-8);
+}
+
+.chapter-number {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  color: var(--terracotta);
+  flex-shrink: 0;
+}
+
+.chapter-title {
+  font-family: var(--serif);
+  font-size: var(--text-2xl);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--espresso);
+}
+
+
+/* ============================================================
+   CHAPTER LAYOUT VARIANTS
+   ============================================================ */
+
+/* Full-width prose (no image) */
+.chapter-prose {
+  max-width: 72ch;
+}
+
+/* Lead paragraph — slightly larger */
+.chapter-lead {
+  font-size: var(--text-lg);
+  line-height: 1.65;
+  color: var(--espresso);
+  margin-bottom: var(--sp-5);
+}
+
+/* Body paragraphs */
+.chapter-prose p,
+.chapter-text p {
+  font-size: var(--text-base);
+  line-height: 1.8;
+  color: var(--text-muted);
+  margin-bottom: var(--sp-4);
+}
+.chapter-prose p:last-child,
+.chapter-text p:last-child { margin-bottom: 0; }
+
+/* Drop-cap on the opening paragraph of first chapter */
+.chapter--first .chapter-lead::first-letter {
+  font-family: var(--serif);
+  font-size: 3.8em;
+  font-weight: 400;
+  line-height: 0.78;
+  float: left;
+  margin-right: 0.08em;
+  margin-top: 0.04em;
+  color: var(--espresso);
+}
+
+/* Split: image + text side by side */
+.chapter-split {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--sp-12);
+  align-items: center;
+}
+
+.chapter-split--flip {
+  grid-template-columns: 7fr 5fr;
+}
+.chapter-split--flip .chapter-image { order: 2; }
+.chapter-split--flip .chapter-text  { order: 1; }
+
+.chapter-image {
+  position: relative;
+}
+
+.chapter-image .photo {
+  border-radius: var(--radius-md);
+}
+
+.chapter-image figcaption {
+  margin-top: var(--sp-3);
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+/* Tall portrait photo (4:5) */
+.chapter-image--portrait .photo  { aspect-ratio: 4 / 5; }
+/* Wide landscape (4:3) */
+.chapter-image--landscape .photo { aspect-ratio: 4 / 3; }
+/* Square (1:1) */
+.chapter-image--square .photo    { aspect-ratio: 1 / 1; }
+
+.chapter-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+
+/* ============================================================
+   INLINE BLOCKQUOTE (within a chapter)
+   ============================================================ */
+.chapter-blockquote {
+  border-left: 2px solid var(--terracotta);
+  padding-left: var(--sp-5);
+  margin-block: var(--sp-6);
+}
+
+.chapter-blockquote p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: var(--text-lg);
+  line-height: 1.55;
+  color: var(--espresso);
+  margin-bottom: var(--sp-2) !important;
+}
+
+.chapter-blockquote cite {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-style: normal;
+}
+
+
+/* ============================================================
+   FULL-WIDTH PULL QUOTE BREAK
+   Sits between chapters as breathing room
+   ============================================================ */
+.story-break {
+  background-color: var(--oat);
+  border-top: var(--border-solid);
+  border-bottom: var(--border-solid);
+  padding-block: var(--sp-12);
+}
+
+.story-break-inner {
+  max-width: 780px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  text-align: center;
+}
+
+.story-break-quote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--espresso);
+  margin-bottom: var(--sp-4);
+}
+
+.story-break-attr {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--mouse-grey);
+}
+
+
+/* ============================================================
+   ROASTERS GRID (Chapter 03)
+   ============================================================ */
+.roasters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-3);
+  margin-block: var(--sp-6);
+}
+
+.roaster-item {
+  padding: var(--sp-4);
+  border: var(--border-solid);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.roaster-name {
+  font-family: var(--serif);
+  font-size: var(--text-base);
+  font-weight: 400;
+  color: var(--espresso);
+}
+
+.roaster-role {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--mouse-grey);
+}
+
+
+/* ============================================================
+   EQUIPMENT CALLOUT (Chapter 03)
+   ============================================================ */
+.equipment-row {
+  display: flex;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+  margin-block: var(--sp-6);
+}
+
+.equipment-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  flex: 1 1 260px;
+  padding: var(--sp-5);
+  background-color: var(--oat);
+  border-radius: var(--radius-md);
+}
+
+.equipment-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.equipment-text {}
+.equipment-name {
+  font-family: var(--serif);
+  font-size: var(--text-base);
+  color: var(--espresso);
+  margin-bottom: 3px;
+}
+.equipment-detail {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.05em;
+  color: var(--mouse-grey);
+}
+
+
+/* ============================================================
+   PORCELAIN CALLOUT — compact with NZ signature
+   ============================================================ */
+.porcelain-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-8);
+  align-items: center;
+  margin-top: var(--sp-6);
+}
+
+.porcelain-image .photo { aspect-ratio: 4 / 3; border-radius: var(--radius-md); }
+
+.porcelain-text {}
+.porcelain-kia-ora {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: var(--text-2xl);
+  color: var(--espresso);
+  margin-top: var(--sp-5);
+  letter-spacing: -0.01em;
+}
+.porcelain-kia-translation {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  color: var(--mouse-grey);
+  margin-top: var(--sp-2);
+}
+
+
+/* ============================================================
+   CLOSING CTA
+   ============================================================ */
+.story-cta {
+  background-color: var(--espresso);
+  padding-block: var(--sp-16);
+}
+
+.story-cta-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-8);
+  align-items: center;
+}
+
+.story-cta-text {}
+.story-cta-heading {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  color: var(--bone);
+  margin-bottom: var(--sp-4);
+}
+.story-cta-sub {
+  font-size: var(--text-sm);
+  color: var(--mouse-grey);
+  line-height: 1.7;
+  max-width: 38ch;
+}
+
+.story-cta-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  align-items: flex-start;
+}
+
+/* Light variant of btn-outline for dark bg */
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0.625rem var(--sp-5);
+  border: 1.5px solid rgba(244, 236, 224, 0.3);
+  color: var(--bone);
+  font-family: var(--sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    border-color     var(--fast) var(--ease),
+    background-color var(--fast) var(--ease);
+}
+.btn-outline-light:hover {
+  border-color: var(--bone);
+  background-color: rgba(244, 236, 224, 0.06);
+}
+
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1023px) {
+  .story-hero-inner { grid-template-columns: 1fr; }
+  .story-hero-aside { display: none; }
+
+  .chapter-split,
+  .chapter-split--flip {
+    grid-template-columns: 1fr;
+    gap: var(--sp-8);
+  }
+  .chapter-split--flip .chapter-image { order: 0; }
+  .chapter-split--flip .chapter-text  { order: 0; }
+
+  .roasters-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .porcelain-block { grid-template-columns: 1fr; gap: var(--sp-6); }
+
+  .story-cta-inner { grid-template-columns: 1fr; }
+  .story-cta-buttons { flex-direction: row; flex-wrap: wrap; }
+}
+
+@media (max-width: 640px) {
+  .story-h1 { font-size: clamp(2.5rem, 10vw, 3.5rem); }
+
+  .chapter { padding-block: var(--sp-10); }
+
+  .chapter--first .chapter-lead::first-letter { display: none; }
+
+  .roasters-grid { grid-template-columns: 1fr 1fr; }
+
+  .equipment-row { flex-direction: column; }
+
+  .story-cta-buttons { flex-direction: column; }
+}
