@@ -5,17 +5,8 @@
 
 /* ============================================================
    SHARED SECTION HELPERS
+   .section-label is defined in global.css
    ============================================================ */
-.section-label {
-  display: block;
-  font-family: var(--mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--mouse-grey);
-  margin-bottom: var(--sp-4);
-}
-
 .section-rule {
   display: block;
   width: 2.5rem;

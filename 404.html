@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seite nicht gefunden — Town Mouse Coffee</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F4ECE0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <style>
+    .notfound {
+      min-height: calc(100svh - var(--status-h) - var(--header-h));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-12) var(--gutter);
+      text-align: center;
+    }
+
+    .notfound-code {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--mouse-grey);
+      margin-bottom: var(--sp-6);
+    }
+
+    .notfound-logo {
+      height: 64px;
+      width: auto;
+      margin-bottom: var(--sp-8);
+      opacity: 0.25;
+    }
+
+    .notfound-heading {
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 4vw, 3rem);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      color: var(--espresso);
+      margin-bottom: var(--sp-4);
+      max-width: 20ch;
+    }
+
+    .notfound-sub {
+      font-family: var(--mono);
+      font-size: var(--text-sm);
+      letter-spacing: 0.05em;
+      color: var(--mouse-grey);
+      margin-bottom: var(--sp-8);
+      max-width: 38ch;
+      line-height: 1.7;
+    }
+
+    .notfound-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-3);
+      justify-content: center;
+      margin-bottom: var(--sp-10);
+    }
+
+    .notfound-divider {
+      width: 2rem;
+      height: 1px;
+      background: var(--border);
+      margin-bottom: var(--sp-6);
+    }
+
+    .notfound-fable {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: var(--text-base);
+      color: var(--text-muted);
+      max-width: 40ch;
+      line-height: 1.7;
+    }
+
+    .notfound-attr {
+      font-family: var(--mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.06em;
+      color: var(--mouse-grey);
+      margin-top: var(--sp-3);
+    }
+
+    @media (max-width: 640px) {
+      .notfound-links { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
+
+  <header class="site-header" id="site-header" role="banner">
+    <div class="status-bar" id="status-bar" role="status" aria-live="polite">
+      <span class="status-pill"><span class="status-dot" aria-hidden="true"></span><span id="status-text">Geöffnet · Schließt um 18:00 Uhr</span></span>
+    </div>
+    <div class="header-inner">
+      <a href="index.html" class="logo-link" aria-label="Town Mouse Coffee — Startseite">
+        <img src="images/logo-townmouse.svg" alt="Town Mouse Coffee" class="logo-mark" width="33" height="46" loading="eager">
+        <div class="logo-wordmark" aria-hidden="true"><span class="wm-name">Town Mouse</span><span class="wm-sub">Specialty Coffee · Berlin</span></div>
+      </a>
+      <nav class="main-nav" aria-label="Hauptnavigation">
+        <ul role="list">
+          <li><a href="menu.html">Speisekarte</a></li>
+          <li><a href="geschichte.html">Geschichte</a></li>
+          <li><a href="besuch.html">Besuchen</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="gutscheine.html" class="btn-gift" aria-label="Geschenkgutschein kaufen"><span>Geschenkgutschein kaufen</span><svg class="btn-gift-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav-drawer"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="nav-drawer" id="nav-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+      <ul class="drawer-nav" role="list">
+        <li><a href="index.html">Startseite</a></li>
+        <li><a href="menu.html">Speisekarte</a></li>
+        <li><a href="geschichte.html">Geschichte</a></li>
+        <li><a href="besuch.html">Besuchen</a></li>
+        <li><a href="gutscheine.html" class="drawer-gift">Geschenkgutschein kaufen</a></li>
+      </ul>
+      <div class="drawer-footer">
+        <div class="drawer-meta"><strong>Marienburger Str. 5 · 10405 Berlin</strong><span id="drawer-status-text">Geöffnet · Schließt um 18:00 Uhr</span></div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="notfound">
+      <p class="notfound-code">FEHLER 404</p>
+
+      <img
+        src="images/logo-townmouse.svg"
+        alt=""
+        class="notfound-logo"
+        aria-hidden="true"
+      >
+
+      <h1 class="notfound-heading">Diese Maus hat sich verlaufen.</h1>
+
+      <p class="notfound-sub">
+        Die Seite, die ihr sucht, existiert nicht — oder ist in den Kiez verschwunden.
+        Vielleicht liegt sie beim Nachbarn.
+      </p>
+
+      <div class="notfound-links" role="navigation" aria-label="Weiterführende Links">
+        <a href="index.html" class="btn-primary">
+          Zur Startseite
+          <svg class="btn-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="menu.html" class="btn-outline">Speisekarte</a>
+        <a href="besuch.html" class="btn-outline">Besuchen</a>
+      </div>
+
+      <span class="notfound-divider" aria-hidden="true"></span>
+
+      <p class="notfound-fable">
+        „Sei zufrieden mit dem, was du hast,<br>
+        und genieße die einfachen Freuden."
+      </p>
+      <p class="notfound-attr">— Äsop · Die Stadtmaus und die Feldmaus</p>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
