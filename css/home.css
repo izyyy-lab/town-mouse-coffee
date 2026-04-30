@@ -1,0 +1,1137 @@
+/* ============================================================
+   HOME.CSS — Town Mouse Coffee
+   Homepage-specific styles only
+   ============================================================ */
+
+/* ============================================================
+   SHARED SECTION HELPERS
+   ============================================================ */
+.section-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mouse-grey);
+  margin-bottom: var(--sp-4);
+}
+
+.section-rule {
+  display: block;
+  width: 2.5rem;
+  height: 1.5px;
+  background: var(--terracotta);
+  margin-block: var(--sp-5);
+}
+
+/* Shared button styles */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0.75rem var(--sp-6);
+  background-color: var(--terracotta);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color var(--fast) var(--ease),
+    transform        var(--fast) var(--ease),
+    box-shadow       var(--fast) var(--ease);
+}
+.btn-primary:hover {
+  background-color: #AD6A47;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(197,123,87,0.28);
+}
+.btn-primary:active { transform: translateY(0); box-shadow: none; }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0.625rem var(--sp-5);
+  border: 1.5px solid var(--espresso);
+  color: var(--espresso);
+  font-family: var(--sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color var(--fast) var(--ease),
+    color            var(--fast) var(--ease);
+}
+.btn-outline:hover {
+  background-color: var(--espresso);
+  color: var(--bone);
+}
+
+.btn-arrow {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  stroke: currentColor;
+}
+
+/* ============================================================
+   PHOTO PLACEHOLDERS
+   Warm gradients that maintain layout while real images load.
+   Replace each .photo-* background-image with an <img> or
+   CSS background-image using curated @townmousecoffee assets.
+   ============================================================ */
+.photo {
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Hero: cafe interior, warm window light from upper-left */
+.photo--hero {
+  background:
+    radial-gradient(ellipse at 28% 25%, rgba(244,236,224,0.25) 0%, transparent 55%),
+    linear-gradient(148deg, #3D2B18 0%, #5C3B22 28%, #7A5030 52%, #9A7858 72%, #B89870 100%);
+}
+/* Latte art top-down in ACME cup */
+.photo--latte {
+  background:
+    radial-gradient(circle at 50% 50%, #F0E8D8 0%, #D4C0A0 35%, #B09878 60%, #8A7050 100%);
+}
+/* Mouse Trap plate — golden sourdough, melted cheese */
+.photo--trap-1 {
+  background:
+    radial-gradient(ellipse at 40% 60%, #E0C898 0%, #C8A870 40%, #A88848 70%, #886830 100%);
+}
+/* Mouse Trap variant — green herbs, dark baba ghanoush */
+.photo--trap-2 {
+  background:
+    radial-gradient(ellipse at 55% 40%, #B0C898 0%, #8AAA70 35%, #688850 60%, #486830 100%);
+}
+/* Cafe interior — ACME porcelain stack on counter */
+.photo--space {
+  background:
+    radial-gradient(ellipse at 35% 30%, rgba(232,221,201,0.4) 0%, transparent 50%),
+    linear-gradient(152deg, #C4B498 0%, #A89878 35%, #907860 60%, #786048 100%);
+}
+/* Outdoor/sidewalk — green Prenzlauer Berg trees */
+.photo--outdoor {
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(157,169,138,0.35) 0%, transparent 55%),
+    linear-gradient(160deg, #3F5A3D 0%, #607848 30%, #8AA068 55%, #C4C898 100%);
+}
+/* Instagram squares — rotate between warm varieties */
+.photo--ig-1 { background: linear-gradient(148deg,#6A4828 0%,#A88050 100%); }
+.photo--ig-2 { background: linear-gradient(148deg,#D4BC98 0%,#B09878 100%); }
+.photo--ig-3 { background: linear-gradient(148deg,#486030 0%,#789858 100%); }
+.photo--ig-4 { background: linear-gradient(148deg,#9A7050 0%,#C8A880 100%); }
+.photo--ig-5 { background: linear-gradient(148deg,#B89070 0%,#DCC0A0 100%); }
+.photo--ig-6 { background: linear-gradient(148deg,#385028 0%,#688848 100%); }
+.photo--ig-7 { background: linear-gradient(148deg,#7A5838 0%,#B09068 100%); }
+.photo--ig-8 { background: linear-gradient(148deg,#C0A888 0%,#E0C8A8 100%); }
+
+
+/* ============================================================
+   § 1  HERO
+   Split: 55% image / 45% text
+   ============================================================ */
+.hero {
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  min-height: calc(100svh - var(--status-h) - var(--header-h));
+}
+
+.hero-image {
+  position: relative;
+}
+.hero-image .photo {
+  height: 100%;
+  width: 100%;
+}
+/* Subtle vignette bottom */
+.hero-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(31,26,20,0.18) 0%, transparent 40%);
+  pointer-events: none;
+}
+/* Attribution */
+.hero-image figcaption {
+  position: absolute;
+  bottom: var(--sp-4);
+  left: var(--sp-5);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  color: rgba(244,236,224,0.65);
+  z-index: 1;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--sp-12) var(--sp-10) var(--sp-12) var(--sp-10);
+  border-left: var(--border-solid);
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-6);
+}
+.hero-eyebrow-text {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mouse-grey);
+}
+.hero-eyebrow-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  flex-shrink: 0;
+}
+
+.hero-quote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.625rem, 2.8vw, 2.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--espresso);
+  margin-bottom: var(--sp-4);
+  max-width: 20ch;
+}
+
+.hero-attribution {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  color: var(--mouse-grey);
+  margin-bottom: var(--sp-6);
+}
+
+.hero-divider {
+  width: 2.5rem;
+  height: 1px;
+  background: var(--border);
+  margin-bottom: var(--sp-6);
+}
+
+.hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: var(--sp-8);
+}
+.hero-meta-item {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+.hero-meta-item strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+
+/* ============================================================
+   § 2  THREE PILLARS
+   Craft signals: coffee · food · space
+   ============================================================ */
+.pillars {
+  padding-block: var(--sp-16);
+  border-top: var(--border-solid);
+}
+
+.pillars-header {
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  margin-bottom: var(--sp-10);
+}
+
+.pillars-grid {
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-6);
+}
+
+.pillar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.pillar-image {
+  aspect-ratio: 1;
+}
+
+.pillar-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.pillar-label {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mouse-grey);
+}
+
+.pillar-name {
+  font-family: var(--serif);
+  font-size: var(--text-xl);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--espresso);
+  line-height: 1.15;
+}
+
+.pillar-desc {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.65;
+  max-width: 32ch;
+}
+
+
+/* ============================================================
+   § 3  MOUSE TRAP FEATURE
+   Magazine spread: images left / ingredients right
+   ============================================================ */
+.mousetrap-section {
+  background-color: var(--oat);
+  padding-block: var(--sp-16);
+  border-top: var(--border-solid);
+  border-bottom: var(--border-solid);
+}
+
+.mousetrap-inner {
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--sp-12);
+  align-items: center;
+}
+
+/* Two stacked 1:1 photos on the left */
+.mousetrap-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: var(--sp-3);
+}
+.mousetrap-img-main {
+  grid-column: 1 / -1;
+  aspect-ratio: 4/3;
+}
+.mousetrap-img-sub {
+  aspect-ratio: 1;
+}
+
+/* Right: the content */
+.mousetrap-content {}
+
+.mousetrap-heading {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  color: var(--espresso);
+  margin-bottom: var(--sp-4);
+}
+
+.mousetrap-intro {
+  font-size: var(--text-base);
+  color: var(--text-muted);
+  line-height: 1.65;
+  max-width: 40ch;
+  margin-bottom: var(--sp-8);
+}
+
+/* Ingredients list — "as poetry" */
+.ingredient-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-8);
+  border-top: var(--border-solid);
+  padding-top: var(--sp-6);
+}
+
+.ingredient-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ingredient-name {
+  font-family: var(--serif);
+  font-size: var(--text-base);
+  font-weight: 400;
+  color: var(--espresso);
+}
+
+.ingredient-desc {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  color: var(--mouse-grey);
+}
+
+.ingredient-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sage);
+  border: 1px solid var(--sage);
+  border-radius: var(--radius-sm);
+  padding: 1px 5px;
+  margin-top: 3px;
+}
+
+.mousetrap-price {
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.06em;
+  color: var(--walnut);
+  margin-bottom: var(--sp-6);
+}
+
+
+/* ============================================================
+   § 4  STORY TEASER
+   Fable pull-quote + founder intro
+   ============================================================ */
+.story-section {
+  padding-block: var(--sp-16);
+}
+
+.story-inner {
+  max-width: 820px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  text-align: center;
+}
+
+.story-quote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--espresso);
+  margin-bottom: var(--sp-4);
+  /* Typographic opening quote */
+  quotes: "\201E" "\201C";
+}
+.story-quote::before { content: open-quote; }
+.story-quote::after  { content: close-quote; }
+
+.story-attr {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--mouse-grey);
+  margin-bottom: var(--sp-8);
+}
+
+.story-text {
+  font-size: var(--text-base);
+  color: var(--text-muted);
+  line-height: 1.75;
+  max-width: 55ch;
+  margin-inline: auto;
+  margin-bottom: var(--sp-8);
+}
+
+
+/* ============================================================
+   § 5  PRESS STRIP
+   Credibility signals in a horizontal band
+   ============================================================ */
+.press-strip {
+  background-color: var(--espresso);
+  border-top: var(--border-solid);
+  overflow: hidden;
+}
+
+.press-inner {
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding: var(--sp-6) var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.press-inner::-webkit-scrollbar { display: none; }
+
+.press-item {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: var(--sp-8);
+  border-right: 1px solid rgba(244,236,224,0.1);
+}
+.press-item:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.press-source {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.press-value {
+  font-family: var(--serif);
+  font-size: var(--text-xl);
+  font-weight: 400;
+  color: var(--bone);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.press-note {
+  font-family: var(--sans);
+  font-size: var(--text-xs);
+  color: var(--mouse-grey);
+  white-space: nowrap;
+}
+
+
+/* ============================================================
+   § 6  REVIEWS
+   2×2 grid of quoted reviews
+   ============================================================ */
+.reviews-section {
+  padding-block: var(--sp-16);
+  background-color: var(--bg-alt);
+  border-top: var(--border-solid);
+  border-bottom: var(--border-solid);
+}
+
+.reviews-inner {
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.reviews-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: var(--sp-8);
+  gap: var(--sp-6);
+}
+
+.reviews-title {
+  font-family: var(--serif);
+  font-size: var(--text-2xl);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--espresso);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-4);
+}
+
+.review-card {
+  background-color: var(--bone);
+  border: var(--border-solid);
+  border-radius: var(--radius-md);
+  padding: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.review-stars {
+  display: flex;
+  gap: 3px;
+}
+.review-stars svg {
+  width: 14px;
+  height: 14px;
+  fill: var(--kiwi);
+}
+
+.review-text {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--espresso);
+  flex: 1;
+}
+
+.review-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--sp-4);
+  border-top: var(--border-solid);
+  gap: var(--sp-3);
+}
+
+.review-author {
+  font-family: var(--sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text);
+}
+
+.review-source {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+
+/* ============================================================
+   § 7  VISIT
+   Map placeholder + info panel
+   ============================================================ */
+.visit-section {
+  padding-block: var(--sp-16);
+}
+
+.visit-inner {
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visit-header {
+  margin-bottom: var(--sp-10);
+}
+
+.visit-layout {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: var(--sp-8);
+  align-items: start;
+}
+
+/* Map area */
+.visit-map {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: var(--border-solid);
+}
+
+.map-placeholder {
+  aspect-ratio: 4/3;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(157,169,138,0.2) 0%, transparent 60%),
+    linear-gradient(160deg, #E8DDD0 0%, #D8CCBC 40%, #C8C0B0 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-4);
+  cursor: pointer;
+  transition: filter var(--fast) var(--ease);
+}
+.map-placeholder:hover { filter: brightness(0.97); }
+
+.map-pin {
+  width: 36px;
+  height: 36px;
+  background: var(--terracotta);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(197,123,87,0.35);
+}
+.map-pin::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: var(--bone);
+  border-radius: 50%;
+  transform: rotate(45deg);
+}
+
+.map-label {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--mouse-grey);
+  text-align: center;
+}
+
+.map-cta {
+  position: absolute;
+  bottom: var(--sp-4);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Info panel */
+.visit-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+}
+
+.visit-block {}
+.visit-block h3 {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mouse-grey);
+  margin-bottom: var(--sp-3);
+}
+
+.visit-hours-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  row-gap: var(--sp-1);
+  column-gap: var(--sp-5);
+}
+.visit-hours-grid dt {
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.visit-hours-grid dd {
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+  color: var(--text);
+}
+
+.visit-address {
+  font-size: var(--text-sm);
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+.visit-address strong {
+  color: var(--text);
+  font-weight: 500;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.visit-transit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.tram-line {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+.tram-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  padding-block: 3px;
+  background: var(--espresso);
+  color: var(--bone);
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.visit-policies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.policy-tag {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 3px 8px;
+}
+
+
+/* ============================================================
+   § 8  GIFT CARDS
+   Three tier cards + CTA
+   ============================================================ */
+.gift-section {
+  background-color: var(--espresso);
+  padding-block: var(--sp-16);
+}
+
+.gift-inner {
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.gift-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: var(--sp-10);
+  gap: var(--sp-6);
+  flex-wrap: wrap;
+}
+
+.gift-title {
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 3.5vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--bone);
+  max-width: 14ch;
+  line-height: 1.1;
+}
+
+.gift-subtitle {
+  font-size: var(--text-sm);
+  color: var(--mouse-grey);
+  max-width: 30ch;
+  line-height: 1.6;
+}
+
+.gift-cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-8);
+}
+
+.gift-card {
+  border: 1px solid rgba(244,236,224,0.12);
+  border-radius: var(--radius-md);
+  padding: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  transition:
+    border-color var(--fast) var(--ease),
+    background   var(--fast) var(--ease),
+    transform    var(--fast) var(--ease);
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+.gift-card:hover {
+  border-color: rgba(244,236,224,0.3);
+  background: rgba(244,236,224,0.04);
+  transform: translateY(-2px);
+}
+
+.gift-card-amount {
+  font-family: var(--serif);
+  font-size: var(--text-3xl);
+  font-weight: 400;
+  color: var(--bone);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.gift-card-name {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.gift-card-desc {
+  font-size: var(--text-xs);
+  color: var(--mouse-grey);
+  line-height: 1.6;
+  padding-top: var(--sp-2);
+  border-top: 1px solid rgba(244,236,224,0.08);
+}
+
+.gift-card--featured {
+  border-color: var(--terracotta);
+  background: rgba(197,123,87,0.08);
+}
+.gift-card--featured:hover {
+  border-color: var(--terracotta);
+  background: rgba(197,123,87,0.12);
+}
+
+.gift-cta-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  flex-wrap: wrap;
+}
+.gift-note {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.05em;
+  color: var(--mouse-grey);
+}
+
+
+/* ============================================================
+   § 9  NEWSLETTER
+   "The Mouse Post"
+   ============================================================ */
+.newsletter-section {
+  padding-block: var(--sp-16);
+  border-top: var(--border-solid);
+  border-bottom: var(--border-solid);
+}
+
+.newsletter-inner {
+  max-width: 600px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  text-align: center;
+}
+
+.newsletter-icon {
+  font-size: 1.75rem;
+  margin-bottom: var(--sp-4);
+  display: block;
+  /* mouse emoji */
+}
+
+.newsletter-title {
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--espresso);
+  margin-bottom: var(--sp-3);
+}
+
+.newsletter-sub {
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: var(--sp-8);
+}
+
+.newsletter-form {
+  display: flex;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.newsletter-input {
+  flex: 1 1 220px;
+  min-width: 200px;
+  padding: 0.75rem var(--sp-4);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--mouse-grey);
+  font-family: var(--sans);
+  font-size: var(--text-sm);
+  color: var(--text);
+  outline: none;
+  transition: border-color var(--fast) var(--ease);
+}
+.newsletter-input::placeholder { color: var(--mouse-grey); opacity: 0.7; }
+.newsletter-input:focus { border-bottom-color: var(--espresso); }
+
+.newsletter-submit {
+  flex-shrink: 0;
+}
+
+.newsletter-consent {
+  margin-top: var(--sp-4);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.newsletter-consent a {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-decoration-color: rgba(138,132,122,0.4);
+  text-underline-offset: 2px;
+}
+.newsletter-consent a:hover { color: var(--text); }
+
+
+/* ============================================================
+   § 10  INSTAGRAM STRIP
+   8-photo grid linking to @townmousecoffee
+   ============================================================ */
+.instagram-section {
+  padding-block: var(--sp-12);
+  background-color: var(--bg-alt);
+  border-top: var(--border-solid);
+}
+
+.instagram-inner {
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.instagram-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--sp-6);
+  gap: var(--sp-4);
+}
+
+.instagram-label {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mouse-grey);
+}
+
+.instagram-handle {
+  font-family: var(--sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  text-decoration: none;
+  transition: color var(--fast) var(--ease);
+}
+.instagram-handle:hover { color: var(--terracotta); }
+.instagram-handle svg { width: 16px; height: 16px; }
+
+.instagram-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: var(--sp-2);
+}
+
+.ig-post {
+  aspect-ratio: 1;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  transition: opacity var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+.ig-post:hover {
+  opacity: 0.88;
+  transform: scale(1.02);
+}
+.ig-post .photo { height: 100%; width: 100%; }
+
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* Tablet (≤ 1023px) */
+@media (max-width: 1023px) {
+  /* Hero stacks on tablet */
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .hero-image { aspect-ratio: 4/3; }
+  .hero-content {
+    padding: var(--sp-10) var(--gutter);
+    border-left: none;
+    border-top: var(--border-solid);
+  }
+
+  /* Pillars: 2 columns */
+  .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Mouse Trap: stack */
+  .mousetrap-inner {
+    grid-template-columns: 1fr;
+    gap: var(--sp-8);
+  }
+  .mousetrap-images {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .mousetrap-img-main {
+    grid-column: 1 / -1;
+    aspect-ratio: 16/9;
+  }
+
+  /* Gift cards: 2 + 1 */
+  .gift-cards-row { grid-template-columns: repeat(2, 1fr); }
+
+  /* Instagram: 4 wide on tablet */
+  .instagram-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Mobile (≤ 640px) */
+@media (max-width: 640px) {
+  /* Pillars: single column */
+  .pillars-grid { grid-template-columns: 1fr; }
+
+  /* Story: tighten */
+  .story-quote { quotes: none; }
+  .story-quote::before, .story-quote::after { content: none; }
+
+  /* Reviews: single column */
+  .reviews-grid { grid-template-columns: 1fr; }
+  .reviews-header { flex-direction: column; align-items: flex-start; }
+
+  /* Visit: stack */
+  .visit-layout { grid-template-columns: 1fr; }
+
+  /* Gift cards: single column */
+  .gift-cards-row { grid-template-columns: 1fr; }
+  .gift-header { flex-direction: column; align-items: flex-start; }
+
+  /* Newsletter: full-width input */
+  .newsletter-form { flex-direction: column; align-items: stretch; }
+  .newsletter-input { flex: none; }
+  .newsletter-submit { align-self: flex-start; }
+
+  /* Instagram: 2 columns */
+  .instagram-grid { grid-template-columns: repeat(4, 1fr); gap: var(--sp-1); }
+}

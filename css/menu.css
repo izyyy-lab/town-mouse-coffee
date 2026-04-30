@@ -1,0 +1,488 @@
+/* ============================================================
+   MENU.CSS — Town Mouse Coffee
+   Speisekarte page styles
+   ============================================================ */
+
+/* ============================================================
+   PAGE HERO — narrow intro band
+   ============================================================ */
+.menu-hero {
+  border-bottom: var(--border-solid);
+  padding-block: var(--sp-10) var(--sp-8);
+}
+
+.menu-hero-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--sp-6);
+  flex-wrap: wrap;
+}
+
+.menu-h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  color: var(--espresso);
+  margin-top: var(--sp-3);
+  margin-bottom: var(--sp-3);
+}
+
+.menu-hero-sub {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+/* Kitchen status pill */
+.kitchen-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--sp-2);
+  flex-shrink: 0;
+}
+
+.kitchen-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: 100px;
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.kitchen-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.kitchen-pill.is-open {
+  background-color: rgba(63, 90, 61, 0.1);
+  color: var(--linden);
+}
+.kitchen-pill.is-open::before { background: var(--linden); }
+
+.kitchen-pill.is-closed {
+  background-color: rgba(92, 59, 34, 0.1);
+  color: var(--walnut);
+}
+.kitchen-pill.is-closed::before { background: var(--walnut); opacity: 0.5; }
+
+.kitchen-hours-note {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+
+/* ============================================================
+   TODAY ON THE BAR
+   CMS-driven field — update via Sanity
+   ============================================================ */
+.today-bar {
+  background-color: var(--oat);
+  border-bottom: var(--border-solid);
+}
+
+.today-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  padding-block: var(--sp-4);
+  flex-wrap: wrap;
+}
+
+.today-label {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mouse-grey);
+  white-space: nowrap;
+}
+
+.today-sep {
+  width: 1px;
+  height: 1rem;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.today-bean {
+  font-family: var(--serif);
+  font-size: var(--text-base);
+  font-style: italic;
+  color: var(--espresso);
+}
+
+.today-method {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--mouse-grey);
+}
+
+.today-update-note {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mouse-grey);
+  opacity: 0.5;
+}
+
+
+/* ============================================================
+   MENU BODY — Two-column layout
+   Left: Getränke · Right: Speisen
+   ============================================================ */
+.menu-body {
+  padding-block: var(--sp-12) var(--sp-16);
+}
+
+.menu-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: var(--border-solid);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* Column base */
+.menu-col {
+  padding: var(--sp-8);
+}
+.menu-col + .menu-col {
+  border-left: var(--border-solid);
+}
+
+/* Column photo at top */
+.menu-col-photo {
+  aspect-ratio: 16 / 7;
+  margin: calc(-1 * var(--sp-8)) calc(-1 * var(--sp-8)) var(--sp-8);
+  /* Bleed to edges */
+}
+
+/* Column heading */
+.menu-col-heading {
+  font-family: var(--serif);
+  font-size: var(--text-xl);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--espresso);
+  margin-bottom: var(--sp-6);
+  padding-bottom: var(--sp-4);
+  border-bottom: var(--border-solid);
+}
+
+
+/* ============================================================
+   MENU SECTION (sub-group within a column)
+   ============================================================ */
+.menu-section {
+  margin-bottom: var(--sp-8);
+}
+
+.menu-section:last-child { margin-bottom: 0; }
+
+.menu-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--sp-4);
+  padding-bottom: var(--sp-2);
+  border-bottom: var(--border-solid);
+}
+
+.menu-section-title {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.menu-section-note {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  color: var(--mouse-grey);
+  opacity: 0.75;
+}
+
+
+/* ============================================================
+   MENU ITEM ROW
+   Name ·········· Price
+   ============================================================ */
+.menu-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.menu-item {}
+
+.menu-item-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  line-height: 1.4;
+}
+
+.menu-item-name {
+  font-family: var(--sans);
+  font-size: var(--text-base);
+  font-weight: 400;
+  color: var(--espresso);
+  flex-shrink: 0;
+}
+
+/* Leader dots */
+.menu-item-leader {
+  flex: 1;
+  border-bottom: 1.5px dotted rgba(138,132,122,0.22);
+  height: 0;
+  margin-bottom: 0.28em;
+  min-width: var(--sp-4);
+}
+
+.menu-item-price {
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--walnut);
+  white-space: nowrap;
+}
+
+/* Optional description below item row */
+.menu-item-desc {
+  font-family: var(--sans);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-top: 2px;
+  padding-left: 1px;
+}
+
+/* Tags: Vegan, Laktosefrei, Nüsse */
+.menu-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  margin-top: 4px;
+}
+
+.menu-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  padding: 2px 6px;
+  line-height: 1.4;
+}
+.menu-tag--vegan  { color: var(--linden);  border: 1px solid rgba(63,90,61,0.35); }
+.menu-tag--nuts   { color: var(--walnut);  border: 1px solid rgba(92,59,34,0.3); }
+.menu-tag--alt    { color: var(--sage);    border: 1px solid rgba(157,169,138,0.5); }
+
+/* Modifier line (extra shot, large size) */
+.menu-modifiers {
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: var(--border-solid);
+}
+
+.menu-modifier-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+}
+.menu-modifier-name {
+  font-family: var(--sans);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.menu-modifier-price {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  color: var(--mouse-grey);
+  white-space: nowrap;
+}
+
+/* Section divider within a column */
+.menu-divider {
+  display: block;
+  height: 1px;
+  background: var(--border);
+  margin-block: var(--sp-6);
+}
+
+
+/* ============================================================
+   COLUMN FOOTNOTES
+   Sourcing notes, allergen notice
+   ============================================================ */
+.menu-col-notes {
+  margin-top: var(--sp-8);
+  padding-top: var(--sp-6);
+  border-top: var(--border-solid);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.menu-col-note {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  color: var(--mouse-grey);
+  line-height: 1.6;
+}
+
+.menu-col-note a {
+  color: var(--mouse-grey);
+  text-decoration: underline;
+  text-decoration-color: rgba(138,132,122,0.35);
+  text-underline-offset: 2px;
+}
+.menu-col-note a:hover { color: var(--espresso); }
+
+
+/* ============================================================
+   PAGE FOOTER NOTE (below columns)
+   ============================================================ */
+.menu-footer-note {
+  margin-top: var(--sp-6);
+  padding: var(--sp-5) var(--sp-6);
+  border: var(--border-solid);
+  border-radius: var(--radius-md);
+  background-color: var(--oat);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+}
+
+.menu-footer-note-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 1px;
+}
+
+.menu-footer-note-text {
+  font-family: var(--sans);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.menu-footer-note-text strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+
+/* ============================================================
+   PRINT LINK
+   ============================================================ */
+.menu-print-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-top: var(--sp-5);
+  transition: color var(--fast) var(--ease);
+}
+.menu-print-link:hover { color: var(--text); }
+.menu-print-link svg { width: 14px; height: 14px; }
+
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* Tablet (≤ 900px) — single column, drinks above food */
+@media (max-width: 900px) {
+  .menu-columns {
+    grid-template-columns: 1fr;
+  }
+  .menu-col + .menu-col {
+    border-left: none;
+    border-top: var(--border-solid);
+  }
+
+  .kitchen-status {
+    align-items: flex-start;
+    margin-top: var(--sp-4);
+  }
+
+  .menu-hero-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Mobile (≤ 640px) */
+@media (max-width: 640px) {
+  .menu-col {
+    padding: var(--sp-6);
+  }
+  .menu-col-photo {
+    margin: calc(-1 * var(--sp-6)) calc(-1 * var(--sp-6)) var(--sp-6);
+  }
+
+  .today-bar-inner {
+    gap: var(--sp-3);
+  }
+  .today-update-note { display: none; }
+  .today-sep { display: none; }
+}
+
+
+/* ============================================================
+   PRINT STYLES
+   ============================================================ */
+@media print {
+  .site-header,
+  .status-bar,
+  .nav-drawer,
+  .today-update-note,
+  .menu-print-link,
+  .site-footer { display: none !important; }
+
+  .menu-body { padding-block: 0; }
+
+  .menu-columns {
+    grid-template-columns: 1fr 1fr;
+    border: none;
+    gap: 2rem;
+  }
+  .menu-col { padding: 0; }
+  .menu-col + .menu-col { border-left: 1px solid #ccc; padding-left: 2rem; }
+  .menu-col-photo { display: none; }
+
+  .menu-item-price,
+  .menu-modifier-price { color: #000; }
+}
