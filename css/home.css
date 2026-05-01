@@ -84,48 +84,51 @@
   background-position: center;
 }
 
-/* Hero: cafe interior, warm window light from upper-left */
+/* Hero: café interior with people, summer light through windows */
 .photo--hero {
-  background:
-    radial-gradient(ellipse at 28% 25%, rgba(244,236,224,0.25) 0%, transparent 55%),
-    linear-gradient(148deg, #3D2B18 0%, #5C3B22 28%, #7A5030 52%, #9A7858 72%, #B89870 100%);
+  background-image: url('../images/townhouse cafe.jpg');
+  background-size: cover;
+  background-position: center top;
 }
-/* Latte art top-down in ACME cup */
+/* Latte art top-down in ACME cup on wooden table */
 .photo--latte {
-  background:
-    radial-gradient(circle at 50% 50%, #F0E8D8 0%, #D4C0A0 35%, #B09878 60%, #8A7050 100%);
+  background-image: url('../images/ig-interior-2.jpg');
+  background-size: cover;
+  background-position: center;
 }
-/* Mouse Trap plate — golden sourdough, melted cheese */
+/* Mouse Trap — blue cheese, walnuts, apricot jam */
 .photo--trap-1 {
-  background:
-    radial-gradient(ellipse at 40% 60%, #E0C898 0%, #C8A870 40%, #A88848 70%, #886830 100%);
+  background-image: url('../images/ig-trap-bluecheese.jpg');
+  background-size: cover;
+  background-position: center;
 }
-/* Mouse Trap variant — green herbs, dark baba ghanoush */
+/* Mouse Trap variant — scarmorza, szechuan eggplant */
 .photo--trap-2 {
-  background:
-    radial-gradient(ellipse at 55% 40%, #B0C898 0%, #8AAA70 35%, #688850 60%, #486830 100%);
+  background-image: url('../images/ig-trap-scarmorza.jpg');
+  background-size: cover;
+  background-position: center;
 }
-/* Cafe interior — ACME porcelain stack on counter */
+/* Town Mouse logo window looking out to the Winsviertel street */
 .photo--space {
-  background:
-    radial-gradient(ellipse at 35% 30%, rgba(232,221,201,0.4) 0%, transparent 50%),
-    linear-gradient(152deg, #C4B498 0%, #A89878 35%, #907860 60%, #786048 100%);
+  background-image: url('../images/ig-interior-4.jpg');
+  background-size: cover;
+  background-position: center;
 }
-/* Outdoor/sidewalk — green Prenzlauer Berg trees */
+/* Outdoor/sidewalk — kept as fallback */
 .photo--outdoor {
   background:
     radial-gradient(ellipse at 50% 20%, rgba(157,169,138,0.35) 0%, transparent 55%),
     linear-gradient(160deg, #3F5A3D 0%, #607848 30%, #8AA068 55%, #C4C898 100%);
 }
-/* Instagram squares — rotate between warm varieties */
-.photo--ig-1 { background: linear-gradient(148deg,#6A4828 0%,#A88050 100%); }
-.photo--ig-2 { background: linear-gradient(148deg,#D4BC98 0%,#B09878 100%); }
-.photo--ig-3 { background: linear-gradient(148deg,#486030 0%,#789858 100%); }
-.photo--ig-4 { background: linear-gradient(148deg,#9A7050 0%,#C8A880 100%); }
-.photo--ig-5 { background: linear-gradient(148deg,#B89070 0%,#DCC0A0 100%); }
-.photo--ig-6 { background: linear-gradient(148deg,#385028 0%,#688848 100%); }
-.photo--ig-7 { background: linear-gradient(148deg,#7A5838 0%,#B09068 100%); }
-.photo--ig-8 { background: linear-gradient(148deg,#C0A888 0%,#E0C8A8 100%); }
+/* Instagram squares — real @townmousecoffee photos */
+.photo--ig-1 { background-image: url('../images/ig-bananabread.jpg'); background-size: cover; background-position: center; }
+.photo--ig-2 { background-image: url('../images/ig-latte.jpg'); background-size: cover; background-position: center; }
+.photo--ig-3 { background-image: url('../images/exterior.jpg'); background-size: cover; background-position: center; }
+.photo--ig-4 { background-image: url('../images/ig-bowl.jpg'); background-size: cover; background-position: center; }
+.photo--ig-5 { background-image: url('../images/ig-drinks.jpg'); background-size: cover; background-position: center; }
+.photo--ig-6 { background-image: url('../images/ig-trap-muhammara.jpg'); background-size: cover; background-position: center; }
+.photo--ig-7 { background-image: url('../images/ig-trap-fresh.jpg'); background-size: cover; background-position: center; }
+.photo--ig-8 { background-image: url('../images/ig-trap-bluecheese.jpg'); background-size: cover; background-position: center; }
 
 
 /* ============================================================
@@ -342,7 +345,6 @@
 }
 
 /* Right: the content */
-.mousetrap-content {}
 
 .mousetrap-heading {
   font-family: var(--serif);
@@ -705,7 +707,6 @@
   gap: var(--sp-6);
 }
 
-.visit-block {}
 .visit-block h3 {
   font-family: var(--mono);
   font-size: var(--text-xs);
